@@ -1,0 +1,105 @@
+name: Windows Simplified Chinese community build
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: ZigZag version to localize (must match Cargo.toml)
+        required: true
+        default: '0.1.14'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout localized source
+        uses: actions/checkout@v4
+
+      - name: Verify version
+        shell: pwsh
+        run: |
+          $version = '${{ inputs.version }}'
+          $cargo = (Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"').Matches[0].Groups[1].Value
+          if ($cargo -ne $version) { throw "Cargo.toml ($cargo) does not match $version" }
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: community-zh-${{ inputs.version }}
+
+      - name: Download matching official Windows ZIP
+        shell: pwsh
+        run: |
+          $version = '${{ inputs.version }}'
+          gh release download "v$version" --repo simpsoka/zigzag --pattern "ZigZag-$version-x86_64-windows.zip" --dir official
+          if ($LASTEXITCODE -ne 0) { throw 'Could not download the matching official release ZIP.' }
+          Expand-Archive "official\ZigZag-$version-x86_64-windows.zip" -DestinationPath official\expanded
+
+      - name: Record official hashes
+        shell: pwsh
+        run: |
+          $version = '${{ inputs.version }}'
+          $names = @('ZigZag.exe', 'zigzag-cli.exe', 'zigzag-mcp.exe')
+          $files = [ordered]@{}
+          foreach ($name in $names) {
+            $path = "official\expanded\ZigZag-$version-x86_64-windows\$name"
+            if (-not (Test-Path $path)) { throw "Official ZIP is missing $name" }
+            $files[$name] = (Get-FileHash $path -Algorithm SHA256).Hash.ToLowerInvariant()
+          }
+          [ordered]@{
+            product = 'ZigZag'
+            version = $version
+            platform = 'windows-x86_64'
+            source = 'Matching official GitHub release ZIP'
+            files = $files
+          } | ConvertTo-Json -Depth 5 | Set-Content "packaging\windows\official-$version-hashes.json" -Encoding UTF8
+
+      - name: Static localization audits
+        shell: pwsh
+        run: |
+          cargo fmt -p zigzag -- --check
+          if ($LASTEXITCODE -ne 0) { throw 'Formatting check failed.' }
+          python tools/check_cli_i18n.py
+          if ($LASTEXITCODE -ne 0) { throw 'CLI catalog audit failed.' }
+          python tools/audit_l10n.py
+          if ($LASTEXITCODE -ne 0) { throw 'GUI catalog audit failed.' }
+          python tools/check_vendor_tokens.py
+          if ($LASTEXITCODE -ne 0) { throw 'Vendor integrity audit failed.' }
+
+      - name: Test default build
+        shell: pwsh
+        run: cargo test --locked
+        if: always()
+
+      - name: Test GUI and all-language layout
+        shell: pwsh
+        run: |
+          $env:ZIGZAG_UPDATE_PO = '0'
+          cargo test --locked --features gui -- --test-threads=1
+        if: always()
+
+      - name: Check community feature combination
+        shell: pwsh
+        run: cargo check --locked --features gui,ble,community-zh
+        if: always()
+
+      - name: Build unsigned community delivery
+        shell: pwsh
+        run: powershell -NoProfile -File packaging\windows\community-release.ps1 -Version '${{ inputs.version }}'
+
+      - name: Upload community artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ZigZag-${{ inputs.version }}-zh-CN-delivery
+          path: dist/community-zh-${{ inputs.version }}/**
+          if-no-files-found: error

@@ -1,0 +1,618 @@
+# ZigZag command line in 简体中文 (Simplified Chinese).
+# Independent of the GUI catalog and po/zigzag.pot.
+msgid ""
+msgstr ""
+"Language: zh_Hans\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# Command descriptions
+msgid "SVG → embroidery (PES, DST, Brother Skitch)"
+msgstr "SVG → 刺绣（PES、DST、Brother Skitch）"
+
+msgid "Convert an SVG (or a PNG, JPEG, WebP, GIF, BMP or TIFF logo, traced first). Output format comes from each file extension:"
+msgstr "转换 SVG（或先描摹的 PNG、JPEG、WebP、GIF、BMP、TIFF 标志图案）。输出格式由各文件的扩展名决定："
+
+msgid "Convert an SVG (or a PNG, JPEG, WebP, GIF, BMP or TIFF logo, traced first). Output format comes from each file extension:\n.pes .dst .exp .jef .vp3 .pec .pen (Skitch stream), .svg or .png (stitch preview), .html (worksheet)."
+msgstr "转换 SVG（或先描摹的 PNG、JPEG、WebP、GIF、BMP、TIFF 标志图案）。输出格式由各文件的扩展名决定：\n.pes .dst .exp .jef .vp3 .pec .pen（Skitch 数据流）、.svg 或 .png（针迹预览）、.html（工艺单）。"
+
+msgid "Print stitch statistics and design checks for an SVG."
+msgstr "打印 SVG 的针迹统计和设计检查结果。"
+
+msgid "List fabric presets."
+msgstr "列出面料预设。"
+
+msgid "List the machines a design can be set up for (`--machine`)."
+msgstr "列出可为其设置设计的机器（`--machine`）。"
+
+msgid "List the Skitch conversation in a Bluetooth recording of Artspira (iPhone PacketLogger .pklg, or Android btsnoop_hci.log), to work out undocumented commands such as the machine settings."
+msgstr "列出 Artspira 蓝牙录制（iPhone PacketLogger .pklg 或 Android btsnoop_hci.log）中的 Skitch 对话，以解读机器设置等未公开命令。"
+
+msgid "Send to a Brother or Baby Lock machine with Wireless LAN (as Brother's Design Database Transfer does), over this computer's network."
+msgstr "通过此计算机的网络，使用 Wireless LAN 向 Brother 或 Baby Lock 机器发送设计（与 Brother 的 Design Database Transfer 相同）。"
+
+msgid "Send to a USB stick, or a machine plugged in by its USB cable that shows up as a drive."
+msgstr "发送到 U 盘，或通过 USB 线连接并显示为驱动器的机器。"
+
+msgid "Talk to a Brother Skitch (PP1) over Bluetooth."
+msgstr "通过蓝牙与 Brother Skitch（PP1）通信。"
+
+msgid "List the USB drives plugged in."
+msgstr "列出已连接的 U 盘。"
+
+msgid "Write a design to the top of a drive: an SVG, sewn in the format its machine reads (or --format), or a machine file as it is. An EXP gets BERNINA's .inf thread colors beside it."
+msgstr "将设计写入驱动器：SVG 会按其机器读取的格式绣制（或用 --format 指定），机器文件则原样写入。EXP 会在旁边生成 BERNINA 的 .inf 绣线颜色文件。"
+
+msgid "Search this computer's network for machines that take designs."
+msgstr "在此计算机的网络上搜索可接收设计的机器。"
+
+msgid "What a machine says about itself, and its memory."
+msgstr "显示机器自述信息及其内存。"
+
+msgid "Send a design: an SVG (sewn as PES with its saved settings) or a .pes, .dst, .phc, .phx or .pen file as it is."
+msgstr "发送设计：SVG 会按已保存的设置绣制为 PES，.pes、.dst、.phc、.phx 或 .pen 文件则原样发送。"
+
+msgid "Show machine model, firmware, hoop size and status."
+msgstr "显示机器型号、固件、绣框尺寸和状态。"
+
+msgid "Show status and sewing progress."
+msgstr "显示状态和刺绣进度。"
+
+msgid "Read the machine's settings bytes; with --log, add them to a file and show which bytes changed since the last line in it."
+msgstr "读取机器的设置字节；使用 --log 时可将其追加到文件，并显示自文件最后一行以来发生变化的字节。"
+
+msgid "Print this message or the help of the given subcommand(s)"
+msgstr "显示此消息或给定子命令的帮助"
+
+# Clap headings and generated help
+msgid "error: the following required arguments were not provided:"
+msgstr "错误：未提供以下必需参数："
+
+msgid "error: unexpected argument '{arg}' found"
+msgstr "错误：发现意外参数“{arg}”"
+
+msgid "tip: to pass '{arg}' as a value, use '-- {arg}'"
+msgstr "提示：若要将“{arg}”作为值传递，请使用“-- {arg}”"
+
+msgid "error: invalid value '{value}' for '{arg}': {reason}"
+msgstr "错误：参数“{arg}”的值“{value}”无效：{reason}"
+
+msgid "error: unrecognized subcommand '{name}'"
+msgstr "错误：无法识别子命令“{name}”"
+
+msgid "error: a value is required for '{arg}' but none was supplied"
+msgstr "错误：参数“{arg}”需要一个值，但未提供"
+
+msgid "Usage:"
+msgstr "用法："
+
+msgid "For more information, try '--help'."
+msgstr "有关详细信息，请尝试“--help”。"
+
+msgid "Arguments"
+msgstr "参数"
+
+msgid "Commands"
+msgstr "命令"
+
+msgid "<COMMAND>"
+msgstr "<命令>"
+
+msgid "[OPTIONS]"
+msgstr "[选项]"
+
+msgid "Options"
+msgstr "选项"
+
+msgid "[default: {values}]"
+msgstr "[默认值: {values}]"
+
+msgid "[possible values: {values}]"
+msgstr "[可选值: {values}]"
+
+msgid "Print help"
+msgstr "显示帮助信息"
+
+msgid "Print help (see more with '--help')"
+msgstr "显示帮助信息（用 '--help' 查看完整内容）"
+
+msgid "Print help (see a summary with '-h')"
+msgstr "显示帮助信息（用 '-h' 查看摘要）"
+
+msgid "Print version"
+msgstr "显示版本信息"
+
+msgid "Print help for the subcommand(s)"
+msgstr "显示子命令的帮助"
+
+# Clap's {usage-heading} is replaced by the literal 用法: in this template:
+# Clap hard-codes that tag as English and offers no heading override.
+msgid ""
+"{before-help}{about-with-newline}\n"
+"{usage-heading} {usage}\n"
+"\n"
+"{all-args}{after-help}"
+msgstr ""
+"{before-help}{about-with-newline}\n"
+"用法: {usage}\n"
+"\n"
+"{all-args}{after-help}"
+
+# Argument help
+msgid "Interface language (en or zh_Hans; defaults to ZIGZAG_LANG or English)"
+msgstr "界面语言（en 或 zh_Hans；默认取 ZIGZAG_LANG，否则为英文）"
+
+msgid "The hoop for previews and checks, in mm: WIDTHxHEIGHT (130x180) or one number for a square. Default: the hoop saved in the file (100 × 100 if none)."
+msgstr "预览和检查使用的绣框，单位 mm：WIDTHxHEIGHT（130x180），或用一个数字表示正方形。默认：使用文件中保存的绣框（若没有，则为 100 × 100）。"
+
+msgid "Beside each machine file, write FILE.objects.json: which object each stitch, jump and trim in it is for."
+msgstr "在每个机器文件旁写入 FILE.objects.json，记录其中每段针迹、跳针和剪线所属的对象。"
+
+msgid "Place another file in the design, as File › Place does: a machine file (PES, PEC, DST, EXP, JEF or VP3) at the size it was digitized, or an SVG or image. Centered in the hoop, or FILE@X,Y for a center X mm right of and Y mm below the hoop's. Repeat for more; each is sewn after the ones before."
+msgstr "像“文件 › 置入”一样，将另一个文件放入设计：机器文件（PES、PEC、DST、EXP、JEF 或 VP3）按其数字化时的尺寸置入，也可使用 SVG 或图像。默认在绣框中居中；FILE@X,Y 表示中心位于绣框中心右侧 X mm、下方 Y mm。可重复使用；各文件按此前顺序之后绣制。"
+
+msgid "Fabric preset (see `zigzag fabrics`)."
+msgstr "面料预设（见 `zigzag fabrics`）。"
+
+msgid "The machine the design is for (see `zigzag machines`): the design goes in the machine's default hoop unless it's already in one of its hoops."
+msgstr "设计所针对的机器（见 `zigzag machines`）：设计会使用该机器的默认绣框，除非它已位于该机器的某个绣框内。"
+
+msgid "No stitch shorter than this, mm (0.1 to 1): for machines that drop short stitches. Default: what the file or the machine says."
+msgstr "最短针迹长度，单位 mm（0.1 到 1）：用于会丢弃短针迹的机器。默认：使用文件或机器的设置。"
+
+msgid "Lock stitches: none, or STYLE:MM:COUNT with style back or triangle (back:0.4:4 is the usual). Default: what the file or the machine says."
+msgstr "锁针：none，或 STYLE:MM:COUNT，其中 style 为 back 或 triangle（常用 back:0.4:4）。默认：使用文件或机器的设置。"
+
+msgid "Warn about satins narrower than this on average, mm (0 to 3; 0 never warns). Default: what the file says, or 1."
+msgstr "当缎面针的平均宽度窄于此值时发出警告，单位 mm（0 到 3；0 表示从不警告）。默认：使用文件的设置，否则为 1。"
+
+msgid "Cap sewing order: center-out, bottom-up."
+msgstr "帽子刺绣顺序：从中心向外、从下往上。"
+
+msgid "Where the thread can't get from one part of an object to the next out of sight, sew it over the fill already there instead of cutting it: fewer cuts, and running stitch on top of the fill."
+msgstr "当绣线无法从对象的一部分隐蔽地到达另一部分时，在已有的填针上走线而不剪线：减少剪线次数，并在填针上方形成平针。"
+
+msgid "Keep fill stitches underneath overlapping objects."
+msgstr "保留重叠对象下方的填针。"
+
+msgid "Stitch settings for every object that doesn't set its own, written as in layer names: pc=0.3 (pull compensation, mm per side), ul=center (satin underlay), s=0.4 (spacing), l=2.5 (stitch length), lean=8, even=0, split=6, u=0 and the rest. Several in one quoted value, or the option again: --set \"pc=0.3 ul=center\"."
+msgstr "为未自行设置针迹参数的所有对象设置针迹参数，写法与图层名中相同：pc=0.3（单侧拔伸补偿，mm）、ul=center（缎面针底针）、s=0.4（间距）、l=2.5（针迹长度）、lean=8、even=0、split=6、u=0 等。多个设置可放在一个带引号的值中，也可重复此选项：--set \"pc=0.3 ul=center\"。"
+
+msgid "Also the upload's data chunks and the status polling."
+msgstr "同时显示上传的数据块和状态轮询。"
+
+msgid "Every ATT write, read and notification, not just the Skitch's."
+msgstr "显示每一次 ATT 写入、读取和通知，而不只是 Skitch 的。"
+
+msgid "The drive: its name or where it's mounted. Without it, the one drive plugged in."
+msgstr "驱动器：名称或挂载位置。若省略，则使用唯一已连接的驱动器。"
+
+msgid "The machine file to write (pes, dst, exp, jef, vp3, pec). For an SVG without it: the format of the machine it's set up for, else PES."
+msgstr "要写入的机器文件格式（pes、dst、exp、jef、vp3、pec）。对于未指定此参数的 SVG：使用其所设置机器的格式，否则使用 PES。"
+
+msgid "Eject the drive afterwards."
+msgstr "完成后弹出驱动器。"
+
+msgid "The machine's address (it shows it in Settings, Wireless LAN › Others)."
+msgstr "机器地址（可在机器的“设置 › Wireless LAN › 其他”中查看）。"
+
+msgid "The machine's address. Without it, the one machine found on the network."
+msgstr "机器地址。若省略，则使用在网络上找到的唯一机器。"
+
+msgid "Only connect to a machine whose Bluetooth name contains this."
+msgstr "仅连接蓝牙名称中包含此内容的机器。"
+
+msgid "Seconds to scan for the machine."
+msgstr "搜索机器的秒数。"
+
+msgid "What you changed in Artspira since the last read."
+msgstr "自上次读取以来在 Artspira 中所做的更改。"
+
+msgid "Trace the design outline after upload."
+msgstr "上传后描摹设计轮廓。"
+
+msgid "Start sewing after upload (and trace)."
+msgstr "上传后开始刺绣（并描摹）。"
+
+# Settings validation and common I/O contexts
+msgid "unknown fabric '{fabric}' (see `zigzag fabrics`)"
+msgstr "未知面料“{fabric}”（见 `zigzag fabrics`）"
+
+msgid "unknown machine '{machine}' (see `zigzag machines`)"
+msgstr "未知机器“{machine}”（见 `zigzag machines`）"
+
+msgid "--min-stitch must be from 0.1 to 1 (mm)"
+msgstr "--min-stitch 必须在 0.1 到 1 之间（mm）"
+
+msgid "--lock must be none, back, triangle, or STYLE:MM:COUNT (e.g. triangle:0.5:3)"
+msgstr "--lock 必须为 none、back、triangle 或 STYLE:MM:COUNT（例如 triangle:0.5:3）"
+
+msgid "--narrow-satin must be from 0 to 3 (mm)"
+msgstr "--narrow-satin 必须在 0 到 3 之间（mm）"
+
+msgid "--set: '{token}' isn't a stitch setting (e.g. pc=0.3, ul=center, s=0.4, lean=8)"
+msgstr "--set：“{token}”不是针迹参数（例如 pc=0.3、ul=center、s=0.4、lean=8）"
+
+msgid "opening {file}"
+msgstr "正在打开 {file}"
+
+msgid "reading {file}"
+msgstr "正在读取 {file}"
+
+msgid "writing {file}"
+msgstr "正在写入 {file}"
+
+msgid "placing {file}"
+msgstr "正在置入 {file}"
+
+msgid "converting {file}"
+msgstr "正在转换 {file}"
+
+msgid "reading Bluetooth traffic from {file}"
+msgstr "正在从 {file} 读取蓝牙通信"
+
+msgid "writing companion files for {file}"
+msgstr "正在写入 {file} 的附属文件"
+
+msgid "use WIDTHxHEIGHT in mm, e.g. 130x180, each side 10 to 1000"
+msgstr "请用 mm 表示 WIDTHxHEIGHT，例如 130x180，每边长度为 10 到 1000"
+
+msgid "unknown output format '.{format}' (use .pes .dst .exp .jef .vp3 .pec .pen .svg .png, or .html for a worksheet)"
+msgstr "未知输出格式“.{format}”（可用 .pes .dst .exp .jef .vp3 .pec .pen .svg .png，或用 .html 输出工艺单）"
+
+msgid "wrote {path}"
+msgstr "已写入 {path}"
+
+msgid "kept {path} as it was (not ZigZag's)"
+msgstr "已保留 {path} 的原内容（非 ZigZag 文件）"
+
+# Conversion, fabric and design checks
+msgid "placed {file} ({n} objects)"
+msgstr "已置入 {file}（{n} 个对象）"
+
+msgid "loaded in {load} ms, planned in {plan} ms, total {total} ms"
+msgstr "加载耗时 {load} ms，规划耗时 {plan} ms，总计 {total} ms"
+
+msgid "fabric: {fabric}{hat}{overlaps}{note}"
+msgstr "面料：{fabric}{hat}{overlaps}{note}"
+
+msgid ", cap order"
+msgstr "，帽子顺序"
+
+msgid ", overlaps kept"
+msgstr "，保留重叠"
+
+msgid ", machine {machine}"
+msgstr "，机器 {machine}"
+
+msgid ", min stitch {mm} mm"
+msgstr "，最短针迹 {mm} mm"
+
+msgid ", lock {lock}"
+msgstr "，锁针 {lock}"
+
+msgid "Standard (twill, denim, patches)"
+msgstr "标准（斜纹布、牛仔布、补丁）"
+
+msgid "Thin cotton cap (unstructured)"
+msgstr "薄棉帽（无支撑）"
+
+msgid "Structured cap (buckram front)"
+msgstr "有支撑帽（硬麻布帽檐）"
+
+msgid "Knit (beanie, jersey, fleece)"
+msgstr "针织（便帽、汗布、抓绒）"
+
+msgid "Stable woven fabric. Classic densities."
+msgstr "稳定的机织面料。采用经典密度。"
+
+msgid "Light, flexible crown. Lighter fill, more pull compensation, edge walk to keep shapes flat."
+msgstr "轻便柔软的帽冠。使用较稀疏的填针、较多的拔伸补偿，并沿边缘走线以保持形状平整。"
+
+msgid "Stiff front panel. Medium density."
+msgstr "硬挺的前片。采用中等密度。"
+
+msgid "Stretchy or lofty. Strong underlay (a center walk under satins from 1 mm) and pull compensation so stitches don't sink."
+msgstr "有弹性或蓬松的面料。使用较强底针（从 1 mm 起在缎面针下走中心线）和拔伸补偿，防止针迹下陷。"
+
+msgid "hoops {hoops} mm"
+msgstr "绣框 {hoops} mm"
+
+msgid "; reads .{format}"
+msgstr "；读取 .{format}"
+
+msgid "; min stitch {mm} mm"
+msgstr "；最短针迹 {mm} mm"
+
+msgid "; lock {lock}"
+msgstr "；锁针 {lock}"
+
+msgid "; sends over {link}"
+msgstr "；通过{link}发送"
+
+msgid "; sewn from ZigZag"
+msgstr "；已用 ZigZag 绣制验证"
+
+msgid "{width} × {height} mm, {stitches} stitches, {colors} colors, {trims} trims"
+msgstr "{width} × {height} mm，{stitches} 针，{colors} 色，{trims} 次剪线"
+
+msgid "  color {color}: {hex}, {stitches} stitches"
+msgstr "  颜色 {color}：{hex}，{stitches} 针"
+
+msgid "error"
+msgstr "错误"
+
+msgid "warning"
+msgstr "警告"
+
+msgid "note"
+msgstr "提示"
+
+msgid "Design fits the hoop but isn't centered in it."
+msgstr "设计可放入绣框，但未居中。"
+
+msgid "Completely covered by objects sewn on top; it won't be stitched."
+msgstr "已被上层绣制的对象完全覆盖；此对象不会绣制。"
+
+msgid "Looks like small lettering (under 4 mm tall). Fill won't read at this size: use Satin and keep letters at least 5 mm tall."
+msgstr "看起来是小型文字（高度小于 4 mm）。此尺寸下填针无法清晰呈现：请改用缎面针，并保持文字高度至少为 5 mm。"
+
+msgid "Has a gap under 1 mm wide; thread will close it up."
+msgstr "存在宽度小于 1 mm 的间隙；绣线会将其闭合。"
+
+msgid "A motif fill with no motif is filled instead: draw one and use Use as Motif."
+msgstr "花纹填针未指定花纹，已改用普通填针：请绘制花纹并使用“用作花纹”。"
+
+msgid "The thread crosses {rows} rows of stitches already sewn on its way from one part of this object to the next, and shows on top of them."
+msgstr "绣线从对象的一部分前往另一部分时，跨过了 {rows} 行已绣针迹，并显露在这些针迹上方。"
+
+msgid "Design is {width} × {height} mm; the hoop sews {hoop_width} × {hoop_height} mm."
+msgstr "设计尺寸为 {width} × {height} mm；绣框可绣范围为 {hoop_width} × {hoop_height} mm。"
+
+msgid "Only {size} mm across: too small to fill. Make it bigger or use Run."
+msgstr "横向尺寸仅为 {size} mm，太小，无法填针。请放大或改用平针。"
+
+msgid "Only {size} mm wide: Satin looks cleaner than Fill on narrow shapes."
+msgstr "宽度仅为 {size} mm；窄形状使用缎面针比填针更美观。"
+
+msgid "Satin up to {max} mm wide: stitches longer than {split} mm are split so they don't snag."
+msgstr "缎面针宽度最大为 {max} mm：长于 {split} mm 的针迹会自动分割，以免勾丝。"
+
+msgid "Satin up to {max} mm wide: stitches over ~7 mm get loose and snag. Turn on auto split or use Fill."
+msgstr "缎面针宽度最大为 {max} mm：超过约 7 mm 的针迹会变松并勾丝。请开启自动分割或改用填针。"
+
+msgid "Satin only {mean} mm wide on average: too narrow to look smooth. Use Run."
+msgstr "缎面针平均宽度仅为 {mean} mm，太窄，难以绣得平滑。请改用平针。"
+
+msgid "Make the letters taller, or pick a font with heavier strokes."
+msgstr "请加高文字，或选择笔画更粗的字体。"
+
+msgid "Make it larger, or sew its thin parts as Run objects of their own."
+msgstr "请将其放大，或把纤细部分作为独立的平针对象绣制。"
+
+msgid "{percent}% of this satin is under {width} mm wide (thin strokes and points): it sews thin and ragged there. {advice}"
+msgstr "此缎面针有 {percent}% 的宽度小于 {width} mm（细笔画和尖端）：这些部位会绣得稀疏且毛糙。{advice}"
+
+msgid "1 stitch shorter than the shortest the document allows ({limit} mm; the shortest is {shortest} mm, at {at}): a machine that drops short stitches would drop {pronoun}."
+msgstr "1 针短于文档允许的最短长度（{limit} mm；实际最短为 {shortest} mm，位于 {at}）：会丢弃短针迹的机器也会丢弃{pronoun}。"
+
+msgid "{n} stitches shorter than the shortest the document allows ({limit} mm; the shortest is {shortest} mm, at {at}): a machine that drops short stitches would drop {pronoun}."
+msgstr "{n} 针短于文档允许的最短长度（{limit} mm；实际最短为 {shortest} mm，位于 {at}）：会丢弃短针迹的机器也会丢弃{pronoun}。"
+
+msgid "1 stitch longer than {limit} mm (the longest is {longest} mm, at {at}): more than a machine sews as one stitch. Shorten the stitch length, or turn on a satin's auto split."
+msgstr "1 针长于 {limit} mm（实际最长为 {longest} mm，位于 {at}）：超过机器单针可绣的长度。请缩短针迹长度，或开启缎面针自动分割。"
+
+msgid "{n} stitches longer than {limit} mm (the longest is {longest} mm, at {at}): more than a machine sews as one stitch. Shorten the stitch length, or turn on a satin's auto split."
+msgstr "{n} 针长于 {limit} mm（实际最长为 {longest} mm，位于 {at}）：超过机器单针可绣的长度。请缩短针迹长度，或开启缎面针自动分割。"
+
+msgid "1 piece of thread between cuts with under {stitches} stitches or {length} mm of sewing (the shortest is {shortest} mm, at {at}): a trimmer can miss a piece that short. Join it to what's beside it (Connect, in the Document panel) or make it longer."
+msgstr "两次剪线之间有 1 段绣线，针迹数少于 {stitches} 或绣制长度小于 {length} mm（实际最短为 {shortest} mm，位于 {at}）：剪线器可能漏剪这么短的线段。请用“文档”面板中的“连接”将其与相邻部分连接，或将其加长。"
+
+msgid "{n} pieces of thread between cuts with under {stitches} stitches or {length} mm of sewing (the shortest is {shortest} mm, at {at}): a trimmer can miss a piece that short. Join it to what's beside it (Connect, in the Document panel) or make it longer."
+msgstr "两次剪线之间有 {n} 段绣线，针迹数少于 {stitches} 或绣制长度小于 {length} mm（实际最短为 {shortest} mm，位于 {at}）：剪线器可能漏剪这么短的线段。请用“文档”面板中的“连接”将其与相邻部分连接，或将其加长。"
+
+msgid "1 spot where {holes} or more needle points fall within {distance} mm of each other (up to {most}, at {at}): that many holes in one place can cut the cloth or break the thread. Short stitches (on a satin's tight curves) and a wider tip spread them."
+msgstr "有 1 处至少有 {holes} 个针落点彼此相距不超过 {distance} mm（最多 {most} 个，位于 {at}）：同一点位过多针孔可能刺破面料或弄断绣线。短针迹（缎面针的急弯处）和较宽的针尖可分散针孔。"
+
+msgid "{n} spots where {holes} or more needle points fall within {distance} mm of each other (up to {most}, at {at}): that many holes in one place can cut the cloth or break the thread. Short stitches (on a satin's tight curves) and a wider tip spread them."
+msgstr "有 {n} 处至少有 {holes} 个针落点彼此相距不超过 {distance} mm（最多 {most} 个，位于 {at}）：同一点位过多针孔可能刺破面料或弄断绣线。短针迹（缎面针的急弯处）和较宽的针尖可分散针孔。"
+
+msgid "Thread piles up over {n} mm² ({density} mm of it in one square millimetre at {at}; a single layer of satin is about 5): stitching that thick is stiff and breaks needles. Open the spacing, or keep objects from lying on top of each other there."
+msgstr "绣线在 {n} mm² 范围内堆积（{at} 处每平方毫米最多堆叠 {density} mm 绣线；单层缎面针约为 5）：如此密集的针迹会发硬并断针。请增大间距，或避免对象在该处上下重叠。"
+
+msgid "Part of this shape {reason}; it's filled instead."
+msgstr "此形状的一部分{reason}；已改用填针。"
+
+msgid "Couldn't work out this object's stitches ({reason}); it's left out. Try another stitch type, Object › Path › Clean Up, or Simplify."
+msgstr "无法计算此对象的针迹（{reason}）；已将其忽略。请尝试其他针迹类型、“对象 › 路径 › 清理”或“简化”。"
+
+msgid "has more than one hole, so it can't be a single satin column"
+msgstr "具有多个孔洞，无法形成单个缎面针列"
+
+msgid "branches or bends too much for an automatic satin; split it into simple strokes, or use Fill"
+msgstr "分支或弯曲过多，无法自动生成缎面针；请拆分为简单笔画，或改用填针"
+
+msgid "is {width} mm wide in places; satin over ~10 mm snags. Use Fill"
+msgstr "局部宽度为 {width} mm；超过约 10 mm 的缎面针容易勾丝。请改用填针"
+
+msgid "unknown error"
+msgstr "未知错误"
+
+msgid "it"
+msgstr "它"
+
+msgid "them"
+msgstr "它们"
+
+# USB
+msgid "no USB drive plugged in"
+msgstr "未连接 U 盘"
+
+msgid ", {size} free"
+msgstr "，可用 {size}"
+
+msgid "can't write .{format} (pes, dst, exp, jef, vp3, pec)"
+msgstr "无法写入 .{format}（pes、dst、exp、jef、vp3、pec）"
+
+msgid "writing .{format} for {file}"
+msgstr "正在为 {file} 写入 .{format}"
+
+msgid "send an .svg or a machine file (.pes .dst .exp .jef .vp3 .pec)"
+msgstr "请发送 .svg 或机器文件（.pes .dst .exp .jef .vp3 .pec）"
+
+msgid "no drive called {drive}: `zigzag usb list` lists them"
+msgstr "没有名为 {drive} 的驱动器：可用 `zigzag usb list` 查看"
+
+msgid "more than one drive: pick one with --to (`zigzag usb list`)"
+msgstr "存在多个驱动器：请用 --to 选择（`zigzag usb list`）"
+
+msgid "writing {file} to {drive}"
+msgstr "正在将 {file} 写入 {drive}"
+
+msgid "ejecting {drive}"
+msgstr "正在弹出 {drive}"
+
+msgid "ejected {drive}: you can unplug it"
+msgstr "已弹出 {drive}：现在可以安全拔出"
+
+# WLAN
+msgid "searching this network for machines…"
+msgstr "正在此网络上搜索机器…"
+
+msgid "no machine found. Is it on and awake, with Wireless LAN Enable on and joined to the same (2.4 GHz) network? You can also give its address (Settings, Wireless LAN › Others on the machine)."
+msgstr "未找到机器。请确认机器已开启并唤醒、已启用 Wireless LAN，且已加入同一 2.4 GHz 网络。也可直接提供机器地址（机器上的“设置 › Wireless LAN › 其他”）。"
+
+msgid ", sews {width} × {height} mm"
+msgstr "，可绣 {width} × {height} mm"
+
+msgid "firmware"
+msgstr "固件"
+
+msgid "takes designs: no (its transfer is off)"
+msgstr "接收设计：否（传输已关闭）"
+
+msgid "largest file: {size}"
+msgstr "最大文件：{size}"
+
+msgid "getting information from {host}"
+msgstr "正在从 {host} 获取信息"
+
+msgid "reading memory from {host}"
+msgstr "正在读取 {host} 的内存"
+
+msgid "Wi-Fi pocket: {free} free of {total}; {n} design{suffix} in it"
+msgstr "Wi-Fi 存储区：总计 {total}，可用 {free}；其中有 {n} 个设计{suffix}"
+
+msgid "writing PES for {file}"
+msgstr "正在为 {file} 写入 PES"
+
+msgid "send an .svg, or a {formats} file"
+msgstr "请发送 .svg 或 {formats} 文件"
+
+msgid "no machine found on this network: give its address with --to"
+msgstr "此网络上未找到机器：请用 --to 提供其地址"
+
+msgid "more than one machine found; pick one with --to:"
+msgstr "找到多台机器；请用 --to 选择："
+
+msgid "the design is {width} × {height} mm and {machine} sews at most {max_width} × {max_height} mm"
+msgstr "设计尺寸为 {width} × {height} mm，而 {machine} 最多可绣 {max_width} × {max_height} mm"
+
+msgid "sending {name} ({size}) to {machine}…"
+msgstr "正在将 {name}（{size}）发送到 {machine}…"
+
+msgid "sending {name} to {host}"
+msgstr "正在将 {name} 发送到 {host}"
+
+msgid "sent: it's in the machine's Wi-Fi pocket as {name}"
+msgstr "已发送：已存入机器的 Wi-Fi 存储区，名称为 {name}"
+
+msgid "sent: it's in the machine's Wi-Fi pocket"
+msgstr "已发送：已存入机器的 Wi-Fi 存储区"
+
+# Capture
+msgid "no Skitch traffic found in {file} ({n} ATT operations); try --raw"
+msgstr "{file} 中未找到 Skitch 通信（{n} 个 ATT 操作）；请尝试 --raw"
+
+msgid "({n} bytes)"
+msgstr "（{n} 字节）"
+
+# Skitch
+msgid "this build has no Bluetooth support; rebuild with `cargo build --release --features ble`"
+msgstr "此构建不含蓝牙支持；请用 `cargo build --release --features ble` 重新构建"
+
+msgid "starting the Bluetooth runtime"
+msgstr "正在启动蓝牙运行时"
+
+msgid "scanning for Skitch…"
+msgstr "正在搜索 Skitch…"
+
+msgid "connecting to Brother Skitch"
+msgstr "正在连接 Brother Skitch"
+
+msgid "reading machine information"
+msgstr "正在读取机器信息"
+
+msgid "reading machine status"
+msgstr "正在读取机器状态"
+
+msgid "model:    {model}"
+msgstr "型号：    {model}"
+
+msgid "serial:   {serial}"
+msgstr "序列号：  {serial}"
+
+msgid "firmware: {version}"
+msgstr "固件：    {version}"
+
+msgid "area:     {width} × {height} mm"
+msgstr "面积：    {width} × {height} mm"
+
+msgid "status:   {status} (error {error})"
+msgstr "状态：    {status}（错误 {error}）"
+
+msgid "reading machine settings"
+msgstr "正在读取机器设置"
+
+msgid "changed: bytes {bytes}"
+msgstr "已更改：字节 {bytes}"
+
+msgid "opening settings log {file}"
+msgstr "正在打开设置日志 {file}"
+
+msgid "writing settings log {file}"
+msgstr "正在写入设置日志 {file}"
+
+msgid "reading sewing progress"
+msgstr "正在读取刺绣进度"
+
+msgid "status: {status} (error {error}), stitch {stitch}, {time}s"
+msgstr "状态：{status}（错误 {error}），第 {stitch} 针，{time} 秒"
+
+msgid "design is {width} × {height} mm but the machine's area is {max_width} × {max_height} mm"
+msgstr "设计尺寸为 {width} × {height} mm，而机器的可绣面积为 {max_width} × {max_height} mm"
+
+msgid "uploading {n} bytes…"
+msgstr "正在上传 {n} 字节…"
+
+msgid "uploading the design"
+msgstr "正在上传设计"
+
+msgid "\nuploaded"
+msgstr "\n已上传"
+
+msgid "tracing the design outline"
+msgstr "正在描摹设计轮廓"
+
+msgid "tracing outline"
+msgstr "正在描摹轮廓"
+
+msgid "starting sewing"
+msgstr "正在开始刺绣"
+
+msgid "sewing started"
+msgstr "已开始刺绣"
+
+# Language selection
+msgid "invalid value '{code}' for '--lang <LANG>': expected en or zh_Hans"
+msgstr "--lang <LANG> 的值“{code}”无效：只接受 en 或 zh_Hans"

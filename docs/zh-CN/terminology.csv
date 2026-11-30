@@ -1,0 +1,72 @@
+English,简体中文,Category,Notes
+Design,设计,General,Saved embroidery design; not the drawing canvas alone.
+Document,文档,General,An open ZigZag document.
+Object,对象,General,A selectable design element.
+Layer,图层,General,
+Shape,形状,Vector,
+Path,路径,Vector,
+Outline,轮廓,Vector,
+Fill,填针,Stitch,Area-filling stitch type; also a vector path property where context requires 填充.
+Satin,缎面针,Stitch,
+Run,平针,Stitch,Running stitch.
+Contour Fill,轮廓填针,Stitch,
+Blanket,毛毯边,Stitch,
+Appliqué,贴布绣,Stitch,
+Meander Fill,曲径填针,Stitch,
+Ripple Fill,波纹填针,Stitch,
+Cross-Stitch,十字绣,Stitch,
+Tartan,格纹,Stitch,
+Motif Fill,花纹填针,Stitch,
+Motif,花纹,Stitch,
+Manual Stitches,手动针迹,Stitch,
+Stitch,针迹,Stitch,
+Stitches,针迹,Stitch,
+Stitch length,针迹长度,Parameter,Millimetres; do not change numeric defaults.
+Spacing,间距,Parameter,
+Density,针迹密度,Parameter,
+Underlay,底针,Parameter,
+Pull compensation,拉力补偿,Parameter,
+Jump stitch,跳针,Stitch,
+Jump Stitches,跳针,Stitch,
+Trim,修边,Vector,Vector-path operation; do not confuse with a machine thread cut (剪线).
+Cut,切开,Vector,
+Unite,联集,Vector,
+Simplify,简化,Vector,
+Trace,描摹,Vector,
+Lettering,文字,UI,排字/文字刺绣 in prose; agent activity uses 正在排字.
+Hoop,绣框,Machine,
+Cap order,帽子刺绣顺序,Machine,
+Machine,机器,Machine,
+Model,型号,Machine,AI settings context uses 模型.
+Needle,针,Machine,
+Thread,绣线,Color,
+Color,颜色,Color,
+Export,导出,File,
+Import,导入,File,
+Place,置入,File,
+Save,存储,File,
+Save As,存储为,File,
+Open,打开,File,
+Send to Machine,发送到机器,Machine,
+Sewing,刺绣,Status,Progress activity uses 正在刺绣.
+Running,正在运行,Status,Agent/MCP activity; avoid ambiguous standalone 运行.
+Settings,首选项,UI,
+General,通用,UI,
+Language,语言,UI,
+Issues,问题,UI,
+Agent,智能体,AI,
+MCP,MCP,Protocol,Fixed protocol name; never translate.
+Tool name,工具名称,Protocol,MCP tool names are immutable identifiers.
+JSON Schema,JSON Schema,Protocol,Field names and schema structure are immutable.
+API parameter,API 参数,Protocol,Never translate machine-readable keys.
+zigzag://,zigzag://,Protocol,Community build does not register or take over this scheme.
+ZIGZAG_LANG,ZIGZAG_LANG,Environment,Fixed environment variable.
+zh_Hans,zh_Hans,Locale,Internal locale code; user-facing zh-CN is an alias.
+PES,PES,File format,Fixed extension and format name.
+DST,DST,File format,Fixed extension and format name.
+EXP,EXP,File format,Fixed extension and format name.
+JEF,JEF,File format,Fixed extension and format name.
+VP3,VP3,File format,Fixed extension and format name.
+PEC,PEC,File format,Fixed extension and format name.
+PEN,PEN,File format,Fixed extension and format name.
+SVG,SVG,File format,Fixed extension and format name.

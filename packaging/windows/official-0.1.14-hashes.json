@@ -1,0 +1,11 @@
+{
+  "product": "ZigZag",
+  "version": "0.1.14",
+  "platform": "windows-x86_64",
+  "source": "Verified against the installed official 0.1.14 files in E:\\Program Files\\ZigZag",
+  "files": {
+    "ZigZag.exe": "00acd510bc98b57ac835a8c8d2008a5cbb04bfbf0823b1cec4f1f59ec8e82ac9",
+    "zigzag-cli.exe": "5261b420860433ae40a209c7726c6ca13d38de745c13ab008092e1f99e8b6811",
+    "zigzag-mcp.exe": "bbc939a15c90681ad014ef8863481085c0694b716b1aa8eb80c11111eb96bac1"
+  }
+}

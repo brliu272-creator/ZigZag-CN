@@ -1,0 +1,14 @@
+ZigZag 0.1.14 Simplified Chinese Community Edition
+
+This is an unofficial community localization build. It is not an official
+ZigZag release and has no official digital signature. The three executables
+and the installer are unsigned.
+
+Upstream project: https://github.com/simpsoka/zigzag
+License: Apache-2.0; see LICENSE, NOTICE and THIRD-PARTY-NOTICES.md.
+
+This build coexists with the official installation. It does not register or
+take over zigzag:// links or file associations. It adds no tracking, ads or
+additional network requests.
+
+Verify SHA256SUMS-zh-CN.txt from the delivery archive before installation.

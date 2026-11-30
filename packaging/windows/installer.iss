@@ -1,0 +1,173 @@
+; ZigZag's Windows installer (Inno Setup 6.3 or later).
+;
+; Built by .github/workflows/windows-release.yml from the same staged folder
+; that becomes the zip:
+;
+;   ISCC /DAppVersion=0.1.0 /DSourceDir=C:\...\ZigZag-0.1.0-x86_64-windows ^
+;        /DIconFile=C:\...\AppIcon.ico /DOutputDir=C:\...\dist ^
+;        /DOutputName=ZigZag-0.1.0-x86_64-windows-setup installer.iss
+;
+; It installs for the current user without asking for administrator rights
+; (into %LOCALAPPDATA%\Programs\ZigZag-zh-CN); /ALLUSERS on the command line
+; installs for everyone instead. It adds a Start menu shortcut and an
+; uninstaller. Shared zigzag:// protocol and Open With associations are
+; deliberately left untouched, so the official installation keeps working.
+; Putting zigzag-cli on the PATH and a desktop shortcut are choices.
+
+#ifndef AppVersion
+  #error Pass /DAppVersion=<version>
+#endif
+#ifndef SourceDir
+  #error Pass /DSourceDir=<staged release folder>
+#endif
+#ifndef IconFile
+  #define IconFile "AppIcon.ico"
+#endif
+#ifndef OutputDir
+  #define OutputDir "."
+#endif
+#ifndef OutputName
+  #define OutputName "ZigZag-" + AppVersion + "-x86_64-windows-setup"
+#endif
+
+[Setup]
+; Community builds use a separate AppId and directory so they can coexist
+; with, and never uninstall, the official installation.
+AppId={{4E810B6C-63A8-4B65-A6F8-0CEE7B75F201}
+AppName=ZigZag 简体中文社区版
+AppVersion={#AppVersion}
+AppVerName=ZigZag 简体中文社区版 {#AppVersion}
+AppPublisher=ZigZag Simplified Chinese community contributors
+AppPublisherURL=https://zigzag.diy
+AppSupportURL=https://github.com/simpsoka/zigzag/issues
+AppUpdatesURL=https://github.com/simpsoka/zigzag/releases/latest
+VersionInfoVersion={#AppVersion}
+VersionInfoDescription=ZigZag Simplified Chinese community build (unsigned)
+DefaultDirName={localappdata}\Programs\ZigZag-zh-CN
+DisableProgramGroupPage=yes
+PrivilegesRequired=lowest
+PrivilegesRequiredOverridesAllowed=commandline
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+; Windows 10 version 1709, which Bluetooth to the Skitch needs.
+MinVersion=10.0.16299
+SetupIconFile={#IconFile}
+UninstallDisplayIcon={app}\ZigZag.exe
+UninstallDisplayName=ZigZag 简体中文社区版
+WizardStyle=modern
+Compression=lzma2/max
+SolidCompression=yes
+ChangesEnvironment=yes
+ChangesAssociations=no
+OutputDir={#OutputDir}
+OutputBaseFilename={#OutputName}
+
+; One installer for every language ZigZag has (zigzag::i18n::LANGUAGES): it
+; defaults to Simplified Chinese and writes the choice to the private
+; community key below. English remains available in the app.
+ShowLanguageDialog=no
+LanguageDetectionMethod=none
+
+[Languages]
+; Inno Setup 7 ships a native Simplified Chinese wizard. The community
+; edition defaults to Chinese; English remains available in the app.
+Name: "zh_Hans"; MessagesFile: "compiler:Languages\ChineseSimplified.isl,messages\zh_Hans.isl"
+Name: "en"; MessagesFile: "compiler:Default.isl,messages\en.isl"
+Name: "de"; MessagesFile: "compiler:Languages\German.isl,messages\de.isl"
+Name: "fr"; MessagesFile: "compiler:Languages\French.isl,messages\fr.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl,messages\es.isl"
+Name: "it"; MessagesFile: "compiler:Languages\Italian.isl,messages\it.isl"
+Name: "pt_BR"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl,messages\pt_BR.isl"
+Name: "nl"; MessagesFile: "compiler:Languages\Dutch.isl,messages\nl.isl"
+Name: "pl"; MessagesFile: "compiler:Languages\Polish.isl,messages\pl.isl"
+Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl,messages\tr.isl"
+Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl,messages\ja.isl"
+Name: "ko"; MessagesFile: "compiler:Languages\Korean.isl,messages\ko.isl"
+
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
+Name: "addtopath"; Description: "{cm:AddToPath}"; Flags: unchecked
+
+[Files]
+Source: "{#SourceDir}\ZigZag.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\zigzag-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\zigzag-mcp.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\NOTICE"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\THIRD-PARTY-NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\README.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\COMMUNITY-BUILD.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\fonts\*"; DestDir: "{app}\fonts"; Flags: ignoreversion
+Source: "{#SourceDir}\docs\*"; DestDir: "{app}\docs"; Flags: ignoreversion
+
+[Icons]
+Name: "{autoprograms}\ZigZag 简体中文社区版"; Filename: "{app}\ZigZag.exe"
+Name: "{autodesktop}\ZigZag 简体中文社区版"; Filename: "{app}\ZigZag.exe"; Tasks: desktopicon
+
+[Registry]
+; A private language value keeps the community installer from changing or
+; deleting the official installation's preference.
+Root: HKA; Subkey: "Software\ZigZag-zh-CN"; ValueType: string; ValueName: "Language"; ValueData: "{language}"; Flags: uninsdeletekey
+
+[Run]
+Filename: "{app}\ZigZag.exe"; Description: "{cm:LaunchProgram,ZigZag}"; Flags: nowait postinstall skipifsilent
+
+[Code]
+function EnvRoot: Integer;
+begin
+  if IsAdminInstallMode then
+    Result := HKEY_LOCAL_MACHINE
+  else
+    Result := HKEY_CURRENT_USER;
+end;
+
+function EnvKey: String;
+begin
+  if IsAdminInstallMode then
+    Result := 'SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
+  else
+    Result := 'Environment';
+end;
+
+{ Puts Dir on the PATH (once) or takes it off, leaving the rest as it was. }
+procedure SetOnPath(Dir: String; Wanted: Boolean);
+var
+  Path: String;
+  P: Integer;
+begin
+  if not RegQueryStringValue(EnvRoot, EnvKey, 'Path', Path) then
+    Path := '';
+  P := Pos(';' + Lowercase(Dir) + ';', ';' + Lowercase(Path) + ';');
+  if Wanted then
+  begin
+    if P > 0 then
+      Exit;
+    if (Path <> '') and (Path[Length(Path)] <> ';') then
+      Path := Path + ';';
+    Path := Path + Dir;
+  end
+  else
+  begin
+    if P = 0 then
+      Exit;
+    { Dir starts at Path[P]. Take it and one separator: the one after it,
+      or the one before when it is the last entry. }
+    if (P + Length(Dir) > Length(Path)) and (P > 1) then
+      Delete(Path, P - 1, Length(Dir) + 1)
+    else
+      Delete(Path, P, Length(Dir) + 1);
+  end;
+  RegWriteExpandStringValue(EnvRoot, EnvKey, 'Path', Path);
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+    SetOnPath(ExpandConstant('{app}'), WizardIsTaskSelected('addtopath'));
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if CurUninstallStep = usUninstall then
+    SetOnPath(ExpandConstant('{app}'), False);
+end;
